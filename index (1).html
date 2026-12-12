@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10091f">
+<title>For Imama ❤️</title>
+<style>
+:root{--pink:#ff8fca;--lav:#c9a7ff;--bg:#10091f}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:system-ui,"Noto Sans Bengali",sans-serif;color:#fff}
+body{overflow-x:hidden;background:radial-gradient(ellipse at 50% 20%,#39204f 0%,#1a102d 42%,#090711 100%);min-height:100svh}
+#stars,.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.65;animation:twinkle 2.5s infinite alternate}
+@keyframes twinkle{to{opacity:.12;transform:scale(.5)}}
+.heart{position:absolute;bottom:-40px;color:#ff9bd1;animation:floatUp linear forwards;text-shadow:0 0 15px #ff70bb}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+main{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center;padding:24px 16px}
+.card{width:min(100%,520px);min-height:570px;padding:28px 22px;border:1px solid #ffffff24;border-radius:28px;background:linear-gradient(145deg,#ffffff16,#ffffff08);backdrop-filter:blur(14px);box-shadow:0 25px 80px #0008;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.kicker{letter-spacing:3px;text-transform:uppercase;font-size:11px;color:#e7c9ff}
+h1{font-size:clamp(30px,8vw,48px);line-height:1.15;margin:12px 0;color:#ffd1ec;text-shadow:0 0 24px #ff8acb66}
+h2{font-size:clamp(25px,7vw,36px);margin:12px 0;color:#ffd1ec}
+p{font-size:16px;line-height:1.9;color:#f4eaf8;max-width:390px;margin:10px auto}
+.small{font-size:13px;color:#d7c6e8}
+button{border:0;border-radius:999px;padding:14px 25px;margin-top:22px;background:linear-gradient(100deg,#ff8fc8,#c49cff);color:#25122f;font-size:15px;font-weight:800;box-shadow:0 8px 28px #e77cba55;cursor:pointer;transition:transform .2s}
+button:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid white;outline-offset:4px}
+.scene{display:none;animation:appear .8s ease both}
+.scene.active{display:flex;flex-direction:column;align-items:center}
+@keyframes appear{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+.gift{width:150px;height:120px;position:relative;margin:34px auto 12px;filter:drop-shadow(0 15px 25px #ff6cba55);animation:bob 2.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(2deg)}}
+.gift-box{position:absolute;bottom:0;left:15px;width:120px;height:82px;border-radius:8px;background:linear-gradient(135deg,#ff9dcc,#c75ba8);box-shadow:inset -12px -8px 20px #7c286a55}
+.gift-box:before{content:"";position:absolute;left:48px;top:0;width:24px;height:100%;background:#ffe0f1}
+.lid{position:absolute;top:24px;left:7px;width:136px;height:25px;border-radius:7px;background:linear-gradient(135deg,#ffd0e9,#f07dbb);transform:rotate(-4deg);transform-origin:left;animation:lid 2s ease-in-out infinite alternate}
+@keyframes lid{to{transform:translate(10px,-17px) rotate(8deg)}}
+.bow{position:absolute;top:0;left:59px;width:32px;height:28px;border:9px solid #ffe1f2;border-radius:50% 50% 10% 50%;transform:rotate(25deg)}
+.bow:after{content:"";position:absolute;width:32px;height:28px;border:9px solid #ffe1f2;border-radius:50% 50% 50% 10%;left:12px;top:-9px;transform:rotate(80deg)}
+.orb{font-size:70px;filter:drop-shadow(0 0 24px #ff8acb);animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.progress{display:flex;gap:7px;margin:0 0 22px}
+.dot{width:7px;height:7px;border-radius:50%;background:#ffffff35}
+.dot.on{background:#ffb5dc;box-shadow:0 0 10px #ff8acb}
+.letter{padding:18px 17px;border-radius:18px;background:#ffffff10;border:1px solid #ffffff20;text-align:left;white-space:pre-line}
+.footer{margin-top:18px;font-size:11px;color:#bba9cb}
+.music{position:fixed;z-index:5;top:14px;right:14px;padding:9px 13px;margin:0;font-size:12px;background:#ffffff18;color:#fff;border:1px solid #ffffff35;box-shadow:none}
+@media(max-width:380px){.card{padding:23px 16px;min-height:540px}.gift{transform:scale(.9)}}
+</style>
+</head>
+<body>
+<div id="stars"></div><div class="hearts" id="hearts"></div>
+<button class="music" id="musicBtn" type="button">♫ Music: Off</button>
+<audio id="music" loop>
+  <!-- চাইলে নিজের MP3 ফাইল music.mp3 নামে index.html-এর পাশে রেখে নিচের লাইনটি uncomment করো -->
+  <!-- <source src="music.mp3" type="audio/mpeg"> -->
+</audio>
+<main>
+<section class="card" aria-live="polite">
+  <div class="progress" id="progress"></div>
+
+  <div class="scene active" data-scene="0">
+    <div class="kicker">A little surprise for you</div>
+    <div class="gift" aria-hidden="true"><div class="lid"></div><div class="bow"></div><div class="gift-box"></div></div>
+    <h1>Hey, Imama! ❤️</h1>
+    <p>তোমার জন্য ছোট্ট একটা সারপ্রাইজ আছে। ধীরে ধীরে খুলে দেখো...</p>
+    <button type="button" class="next">Tap to begin ✨</button>
+    <div class="footer">Made with care, just for you</div>
+  </div>
+
+  <div class="scene" data-scene="1">
+    <div class="kicker">A date to remember</div><div class="orb">🌙</div>
+    <h2>১৮ ডিসেম্বর</h2>
+    <p>ক্যালেন্ডারের অনেক তারিখের ভিড়ে এই দিনটা আমার কাছে একটু বেশি বিশেষ। কারণ এই দিনেই আমাদের গল্পের পাঁচ মাস পূর্ণ হচ্ছে।</p>
+    <button type="button" class="next">পরের সারপ্রাইজ →</button>
+  </div>
+
+  <div class="scene" data-scene="2">
+    <div class="kicker">Our little milestone</div><div class="orb">💞</div>
+    <h2>৫ মাস একসাথে</h2>
+    <p>পাঁচ মাস—সময়টা হয়তো খুব বেশি নয়, কিন্তু এই সময়ের মধ্যে জমেছে কত কথা, কত স্মৃতি, কত ছোট ছোট মুহূর্ত!</p>
+    <button type="button" class="next">আরও একটু দেখো →</button>
+  </div>
+
+  <div class="scene" data-scene="3">
+    <div class="kicker">A wish from my heart</div><div class="orb">🌷</div>
+    <h2>তোমার জন্য...</h2>
+    <p>তোমার প্রতিটি সকাল সুন্দর হোক, মন ভালো থাকুক, স্বপ্নগুলো পূরণ হোক। জীবনের প্রতিটি পথে তুমি নিজের মতো করে উজ্জ্বল থেকো।</p>
+    <button type="button" class="next">একটা চিঠি আছে 💌</button>
+  </div>
+
+  <div class="scene" data-scene="4">
+    <div class="kicker">A little letter</div><div class="orb">💌</div>
+    <h2>Dear Imama</h2>
+    <div class="letter">ইমামা,
+
+আমাদের এই পাঁচ মাসের পথচলায় তোমার সঙ্গে কাটানো প্রতিটি সুন্দর মুহূর্ত আমার কাছে বিশেষ।
+
+সবসময় হয়তো মনের কথা ঠিকভাবে বলা হয় না, তাই আজ এই ছোট্ট সারপ্রাইজের মাধ্যমে বলতে চাই—তুমি ভালো থেকো, হাসিখুশি থেকো। আমাদের গল্পে আরও অনেক সুন্দর অধ্যায় যোগ হোক।
+
+Happy 5 Months to us! ❤️
+
+— তোমার, Raihan</div>
+    <button type="button" class="next">শেষ সারপ্রাইজটা দেখো ✨</button>
+  </div>
+
+  <div class="scene" data-scene="5">
+    <div class="kicker">To be continued...</div><div class="orb">❤️</div>
+    <h1>Happy 5 Months, Imama!</h1>
+    <p>১৮.১২.২০২৬<br>আমাদের গল্পটা সুন্দর থাকুক—আজ, আগামীকাল, আর সামনের দিনগুলোতেও।</p>
+    <p class="small">একটা ছোট্ট সারপ্রাইজ, শুধু তোমার জন্য।</p>
+    <button type="button" id="again">আবার শুরু থেকে দেখো ↻</button>
+    <div class="footer">With love • Raihan</div>
+  </div>
+</section>
+</main>
+<script>
+const scenes=[...document.querySelectorAll('.scene')];
+const progress=document.getElementById('progress');
+let current=0;
+function drawProgress(){progress.innerHTML='';scenes.forEach((_,i)=>{const d=document.createElement('span');d.className='dot'+(i<=current?' on':'');progress.appendChild(d)})}
+function show(n){scenes[current].classList.remove('active');current=n;scenes[current].classList.add('active');drawProgress();if(n>=2)burstHearts(12)}
+document.querySelectorAll('.next').forEach(btn=>btn.addEventListener('click',()=>{if(current<scenes.length-1)show(current+1)}));
+document.getElementById('again').addEventListener('click',()=>show(0));
+drawProgress();
+
+// Twinkling stars
+const starLayer=document.getElementById('stars');
+for(let i=0;i<85;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';s.style.opacity=(.2+Math.random()*.7);starLayer.appendChild(s)}
+// Floating hearts
+const heartLayer=document.getElementById('hearts');
+function makeHeart(){const h=document.createElement('span');h.className='heart';h.textContent=['♥','♡','✦'][Math.floor(Math.random()*3)];h.style.left=Math.random()*100+'%';h.style.fontSize=(12+Math.random()*18)+'px';h.style.animationDuration=(7+Math.random()*7)+'s';heartLayer.appendChild(h);setTimeout(()=>h.remove(),14500)}
+setInterval(makeHeart,900);
+function burstHearts(count){for(let i=0;i<count;i++)setTimeout(makeHeart,i*90)}
+
+// Music toggle: add your own licensed/permissioned music.mp3 beside this file and uncomment its source above.
+const audio=document.getElementById('music'),musicBtn=document.getElementById('musicBtn');
+musicBtn.addEventListener('click',async()=>{if(!audio.querySelector('source')){musicBtn.textContent='♫ Add music.mp3 first';return}if(audio.paused){try{await audio.play();musicBtn.textContent='♫ Music: On'}catch(e){musicBtn.textContent='♫ Tap to play'}}else{audio.pause();musicBtn.textContent='♫ Music: Off'}});
+</script>
+</body>
+</html>
